@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+html {
+  box-sizing: border-box;
+  font-size: 62.5%;
+}
+
+body {
+  font-size: 1.6rem;
+  margin: 0;
+  padding: 0;
+}
+
+@theme {
+  --color-primary: #145a3a;
+  --color-primary-light: #e8f1ec;
+  --color-primary-strong: #145a3acc;
+  --color-primary-weak: #145a3a33;
+
+  --color-background: #fafbf9;
+  --color-surface: #ffffff;
+
+  --color-strong: #252b27;
+  --color-weak: #252b27b3;
+
+  --color-badge-success: #d0eddb;
+  --color-badge-danger: #f8d7da;
+
+  --shadow-raised: 0 3px 6px rgb(0 0 0 / 18%);
+  --shadow-overlay: 0 4px 12px rgb(0 0 0 / 60%);
+}
