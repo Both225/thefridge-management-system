@@ -2,7 +2,11 @@ import type { Product } from "../../../types/products";
 
 import { Pencil, Trash2 } from "lucide-react";
 
-export default function ProductItem({ product }: Product) {
+type ProductProps = {
+  product: Product;
+};
+
+export default function ProductItem({ product }: ProductProps) {
   const { name, price, stock_quantity, alt } = product;
 
   return (
@@ -10,7 +14,7 @@ export default function ProductItem({ product }: Product) {
       <div className="shadow-raised flex h-[10rem] items-center justify-center bg-white">
         <img
           src={"/assets/images/green-brocolli.jpg"}
-          alt={alt}
+          alt={alt || ""}
           className="h-full w-full object-contain"
         />
       </div>

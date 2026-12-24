@@ -1,16 +1,7 @@
-export type Product = {
-  product: {
-    id: number;
-    name: string;
-    category: string;
-    price: number;
-    description?: string;
-    stock_quantity: number;
-    image: string;
-    alt: string;
-  };
-};
+import type { Database } from "./database.types";
+
+export type Product = Database["public"]["Tables"]["products"]["Row"];
 
 export type ProductList = {
-  products: Product["product"][];
+  products: Product[];
 };
