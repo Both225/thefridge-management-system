@@ -10,6 +10,7 @@ body {
   margin: 0;
   padding: 0;
   background-color: #fafbf9;
+  overflow-x: hidden;
 }
 
 @theme {

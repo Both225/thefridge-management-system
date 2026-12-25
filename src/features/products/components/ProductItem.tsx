@@ -7,19 +7,19 @@ type ProductProps = {
 };
 
 export default function ProductItem({ product }: ProductProps) {
-  const { name, price, stock_quantity, alt } = product;
+  const { name, price, stock_quantity, alt, image } = product;
 
   return (
     <li className="shadow-raised bg-surface cursor-pointer rounded-lg pb-6">
       <div className="shadow-raised flex h-[10rem] items-center justify-center bg-white">
         <img
-          src={"/assets/images/green-brocolli.jpg"}
+          src={image}
           alt={alt || ""}
           className="h-full w-full object-contain"
         />
       </div>
       <div className="bg-surface px-6 py-3">
-        <p className="text-[1.8rem] font-medium">{name}</p>
+        <p className="leading-none font-medium">{name}</p>
         <p>price: {price}</p>
         <p>stock: {stock_quantity}</p>
       </div>

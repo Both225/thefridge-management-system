@@ -1,24 +1,13 @@
-import { useEffect, useState } from "react";
 import type { Product } from "../../../types/products";
-
 import ProductItem from "./ProductItem";
-import { getProducts } from "../services/productsService";
 
-export default function ProductList() {
-  const [products, setProducts] = useState<Product[]>([]);
+type ProductListProps = {
+  products: Product[] | undefined;
+};
 
-  useEffect(() => {
-    async function fetchProduct() {
-      const products = await getProducts();
-
-      setProducts(products);
-    }
-
-    fetchProduct();
-  }, [products]);
-
+export default function ProductList({ products }: ProductListProps) {
   return (
-    <ul className="grid grid-cols-6">
+    <ul className="grid grid-cols-6 gap-6">
       {products?.map((product) => (
         <ProductItem product={product} key={product.id} />
       ))}

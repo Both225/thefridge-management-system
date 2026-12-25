@@ -5,7 +5,7 @@ export default function Sidebar() {
   const [selectedTab, setSelectedTab] = useState<string | undefined>(undefined);
 
   return (
-    <aside className="bg-surface shadow-raised col-start-1 col-end-2 row-start-2 row-end-3 ml-16 rounded-lg px-8 py-6">
+    <aside className="bg-surface shadow-raised col-start-1 col-end-2 row-start-2 row-end-3 ml-16 max-h-[70vh] rounded-lg px-8 py-6">
       <nav className="space-y-4">
         <NavItem href="/" tab={selectedTab} onSelect={setSelectedTab}>
           Dashboard
