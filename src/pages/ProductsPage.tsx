@@ -1,6 +1,3 @@
-import { useState } from "react";
-import type { Product } from "../types/products";
-
 import Title from "../components/Title";
 
 import ProductList from "../features/products/components/ProductList";
@@ -9,17 +6,19 @@ import { useProducts } from "../features/products/hooks/useProducts";
 import Loader from "../components/Loader";
 
 export default function ProductsPage() {
-  const [page, setPage] = useState(1);
+  const { data, isLoading } = useProducts();
 
-  const { products, isLoading } = useProducts(page);
+  if (isLoading || !data) return <Loader />;
 
-  if (isLoading) return <Loader />;
+  const { products, count } = data;
 
   return (
     <>
-      <Title text="Products" />
-      <ProductList products={products} />
-      <Pagination />
+      <section className="space-y-4">
+        <Title text="Products" />
+        <ProductList products={products} />
+        <Pagination count={count} />
+      </section>
     </>
   );
 }

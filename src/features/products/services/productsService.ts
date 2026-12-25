@@ -9,7 +9,11 @@ export async function getProducts({ page }: getProduct) {
   const from = (page - 1) * PRODUCT_PER_PAGE;
   const to = from + PRODUCT_PER_PAGE - 1;
 
-  const { data, error } = await supabase
+  const {
+    data: products,
+    count,
+    error,
+  } = await supabase
     .from("products")
     .select("id,name,category,price,stock_quantity,image,alt,description", {
       count: "exact",
@@ -20,5 +24,5 @@ export async function getProducts({ page }: getProduct) {
     throw error;
   }
 
-  return data;
+  return { products, count };
 }
