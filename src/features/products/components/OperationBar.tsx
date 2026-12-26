@@ -64,7 +64,7 @@ export default function OperationBar() {
   };
 
   return (
-    <div className="mb-6 flex justify-between gap-4">
+    <div className="mb-6 flex gap-12">
       <div className="flex gap-4">
         <OperationItem
           text="Category"

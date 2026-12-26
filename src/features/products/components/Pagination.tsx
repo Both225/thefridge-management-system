@@ -21,6 +21,10 @@ export default function Pagination({ count }: PaginationProps) {
     setSearchParams({ page: String(currentPage - 1) });
   }
 
+  if (currentPage === 1) {
+    return null;
+  }
+
   return (
     <div className="flex items-center justify-center gap-6">
       <button

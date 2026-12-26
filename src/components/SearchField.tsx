@@ -23,7 +23,7 @@ export default function SearchField({
         prefix={<Search size={18} className="text-gray-400" />}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="max-w-[34rem] rounded-lg px-4 py-2"
+        className="w-180 rounded-lg px-4 py-2"
         allowClear
         onClear={handleClear}
       />

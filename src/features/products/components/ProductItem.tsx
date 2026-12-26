@@ -1,6 +1,7 @@
 import type { Product } from "../../../types/products";
 
 import { Pencil, Trash2 } from "lucide-react";
+import { formatMoney } from "../../../utils/functions/util";
 
 type ProductProps = {
   product: Product;
@@ -8,6 +9,10 @@ type ProductProps = {
 
 export default function ProductItem({ product }: ProductProps) {
   const { name, price, stock_quantity, alt, image } = product;
+
+  const isLowStock = stock_quantity <= 5;
+
+  const isHighStock = stock_quantity >= 20;
 
   return (
     <li className="shadow-raised bg-surface cursor-pointer rounded-lg pb-6">
@@ -18,10 +23,19 @@ export default function ProductItem({ product }: ProductProps) {
           className="h-full w-full object-contain"
         />
       </div>
-      <div className="bg-surface px-6 py-3">
+      <div className="bg-surface space-y-2 px-6 py-3">
         <p className="leading-none font-medium">{name}</p>
-        <p>price: {price}</p>
-        <p>stock: {stock_quantity}</p>
+        <p>
+          price: <span className="font-medium">{formatMoney(price)}</span>
+        </p>
+        <p>
+          stock:{" "}
+          <span
+            className={`${isLowStock ? "text-red-500" : ""}${isHighStock ? "text-primary" : ""} font-medium`}
+          >
+            {stock_quantity}
+          </span>
+        </p>
       </div>
       <div className="space-x-3 pl-6">
         <button className="bg-primary cursor-pointer rounded-md px-4 py-2">
