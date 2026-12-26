@@ -10,9 +10,15 @@ type getProduct = {
   page: number;
   category: string | null;
   sortBy: SortBy;
+  search: string | null;
 };
 
-export async function getProducts({ page, category, sortBy }: getProduct) {
+export async function getProducts({
+  page,
+  category,
+  sortBy,
+  search,
+}: getProduct) {
   const from = (page - 1) * PRODUCT_PER_PAGE;
   const to = from + PRODUCT_PER_PAGE - 1;
 
@@ -29,6 +35,10 @@ export async function getProducts({ page, category, sortBy }: getProduct) {
 
   if (sortBy) {
     query.order(sortBy.field, { ascending: sortBy.direction === "asc" });
+  }
+
+  if (search) {
+    query.ilike("name", `%${search}%`);
   }
 
   const { data: products, count, error } = await query;

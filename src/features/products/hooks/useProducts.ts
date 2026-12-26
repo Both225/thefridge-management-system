@@ -11,15 +11,17 @@ export function useProducts() {
 
   const sortByRaw = searchParams.get("sortBy");
 
-  const result = sortByRaw?.split("-") || "price-asc".split("-");
+  const result = sortByRaw?.split("-") || "created_at-desc".split("-");
 
   const [field, direction] = result;
 
   const sortBy = { field, direction };
 
+  const search = searchParams.get("search");
+
   const { data, isLoading, error } = useQuery({
-    queryKey: ["products", page, category, sortBy],
-    queryFn: () => getProducts({ page, category, sortBy }),
+    queryKey: ["products", page, category, sortBy, search],
+    queryFn: () => getProducts({ page, category, sortBy, search }),
   });
 
   if (error) {
