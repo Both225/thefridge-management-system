@@ -7,9 +7,19 @@ export function useProducts() {
 
   const page = Number(searchParams.get("page")) || 1;
 
+  const category = searchParams.get("category");
+
+  const sortByRaw = searchParams.get("sortBy");
+
+  const result = sortByRaw?.split("-") || "price-asc".split("-");
+
+  const [field, direction] = result;
+
+  const sortBy = { field, direction };
+
   const { data, isLoading, error } = useQuery({
-    queryKey: ["products", page],
-    queryFn: () => getProducts({ page }),
+    queryKey: ["products", page, category, sortBy],
+    queryFn: () => getProducts({ page, category, sortBy }),
   });
 
   if (error) {
