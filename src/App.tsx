@@ -8,6 +8,7 @@ import CreateProductPage from "./pages/CreateProductPage";
 import SoldProductsPage from "./pages/SoldProductsPage";
 import AccountPage from "./pages/AccountPage";
 import ProductDetailPage from "./pages/ProductDetailPage";
+import ProductDetailLayout from "./layouts/ProductDetailLayout";
 
 export default function App() {
   return (
@@ -20,7 +21,9 @@ export default function App() {
         <Route path="/sold-products" element={<SoldProductsPage />} />
         <Route path="/account" element={<AccountPage />} />
       </Route>
-      <Route path="/products/:id" element={<ProductDetailPage />} />
+      <Route element={<ProductDetailLayout />}>
+        <Route path="/products/:id" element={<ProductDetailPage />} />
+      </Route>
     </Routes>
   );
 }

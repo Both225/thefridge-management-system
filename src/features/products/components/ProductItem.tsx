@@ -18,7 +18,7 @@ export default function ProductItem({ product }: ProductProps) {
   return (
     <li className="shadow-raised bg-surface cursor-pointer rounded-lg pb-6">
       <Link to={`/products/${id}`}>
-        <div className="shadow-raised flex h-[10rem] items-center justify-center bg-white">
+        <div className="shadow-raised flex h-40 items-center justify-center bg-white">
           <img
             src={image}
             alt={alt || ""}
