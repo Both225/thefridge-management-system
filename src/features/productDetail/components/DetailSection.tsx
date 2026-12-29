@@ -3,6 +3,7 @@ import type { Product } from "../../../types/products";
 import { formatMoney } from "../../../utils/functions/util";
 import { useState } from "react";
 import EditModal from "./EditModal";
+import EditForm from "./EditForm";
 
 type ProductProps = {
   product: Product;
@@ -43,7 +44,11 @@ export default function DetailSection({ product }: ProductProps) {
           </button>
         </div>
       </div>
-      {isEdit && <EditModal onClose={() => setIsEdit(false)}>Hello</EditModal>}
+      {isEdit && (
+        <EditModal onClose={() => setIsEdit(false)}>
+          <EditForm onClose={() => setIsEdit(false)} />
+        </EditModal>
+      )}
     </>
   );
 }
