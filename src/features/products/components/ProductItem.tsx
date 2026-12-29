@@ -1,6 +1,5 @@
 import type { Product } from "../../../types/products";
 
-import { Pencil, Trash2 } from "lucide-react";
 import { formatMoney } from "../../../utils/functions/util";
 import { Link } from "react-router";
 
@@ -38,14 +37,6 @@ export default function ProductItem({ product }: ProductProps) {
               {stock_quantity}
             </span>
           </p>
-        </div>
-        <div className="space-x-3 pl-6">
-          <button className="bg-primary cursor-pointer rounded-md px-4 py-2">
-            <Pencil size={18} color="white" />
-          </button>
-          <button className="cursor-pointer rounded-md bg-red-500 px-4 py-2">
-            <Trash2 size={18} color="white" />
-          </button>
         </div>
       </Link>
     </li>
