@@ -46,7 +46,7 @@ export default function DetailSection({ product }: ProductProps) {
       </div>
       {isEdit && (
         <EditModal onClose={() => setIsEdit(false)}>
-          <EditForm onClose={() => setIsEdit(false)} />
+          <EditForm product={product} onClose={() => setIsEdit(false)} />
         </EditModal>
       )}
     </>
